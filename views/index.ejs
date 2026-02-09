@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joke Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="wrapper">
+    <section class="card">
+
+      <h1>😂 Joke Generator</h1>
+      <p class="subtitle">Click the button to get a random joke</p>
+
+      <!-- GET request form -->
+      <form action="/joke" method="GET">
+        <button type="submit">Get a Joke</button>
+      </form>
+
+      <div class="joke-box">
+        <p class="setup">
+          <% if(locals.flag == true){ %>
+            <strong><%= setup %></strong>
+          <% } else{ %>
+            <p> Your Jokes Will Appear here </p>
+            <% } %>
+        </p>
+
+        <p class="delivery">
+          <% if(locals.flag == true){ %>
+            <p><%= delivery %></p>
+          <% } %>
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>
